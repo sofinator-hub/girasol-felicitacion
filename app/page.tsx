@@ -34,15 +34,15 @@ export default function Home() {
   // BACKGROUND BLUR
   const backgroundBlur = useTransform(
     scrollYProgress,
-    [0, 0.25, 0.5, 0.75],
-    ["blur(0px)", "blur(0px)", "blur(7px)", "blur(10px)"]
+    [0, 0.12, 0.3, 0.55],
+    ["blur(0px)", "blur(0px)", "blur(5px)", "blur(8px)"]
   );
 
   // DARKEN BACKGROUND
   const backgroundDarkness = useTransform(
     scrollYProgress,
-    [0, 0.35, 0.65],
-    [0, 0.2, 0.48]
+    [0, 0.2, 0.45],
+    [0, 0.12, 0.35]
   );
 
   const backgroundOverlay = useTransform(
@@ -50,23 +50,23 @@ export default function Home() {
     (value) => `rgba(3, 6, 15, ${value})`
   );
 
-  // MESSAGE ANIMATION
+  // MESSAGE ENTRANCE
   const messageOpacity = useTransform(
     scrollYProgress,
-    [0.28, 0.43, 0.58],
-    [0, 0.65, 1]
+    [0.06, 0.13, 0.23],
+    [0, 0.75, 1]
   );
 
   const messageY = useTransform(
     scrollYProgress,
-    [0.28, 0.58],
-    [45, 0]
+    [0.06, 0.23],
+    [25, 0]
   );
 
   const messageScale = useTransform(
     scrollYProgress,
-    [0.28, 0.58],
-    [0.97, 1]
+    [0.06, 0.23],
+    [0.985, 1]
   );
 
   // MUSIC
@@ -93,9 +93,9 @@ export default function Home() {
   return (
     <main
       ref={containerRef}
-      className="relative min-h-[340svh] w-full overflow-x-hidden bg-[#050711]"
+      className="relative min-h-[260svh] w-full overflow-x-hidden bg-[#050711]"
     >
-      {/* FIXED SUNFLOWER BACKGROUND */}
+      {/* FIXED SUNFLOWER */}
       <div className="pointer-events-auto fixed inset-0 z-0">
         <SunflowerScene />
       </div>
@@ -233,8 +233,7 @@ export default function Home() {
       </section>
 
       {/* BIRTHDAY MESSAGE */}
-      <section className="pointer-events-none relative z-20 flex min-h-[240svh] w-full justify-center px-6 pb-32 pt-[12svh] sm:px-8 sm:pt-[16svh]">
-
+      <section className="pointer-events-none relative z-20 flex min-h-[160svh] w-full justify-center px-6 pb-20 pt-[7svh] sm:px-8 sm:pt-[10svh]">
         <motion.div
           style={{
             opacity: messageOpacity,
@@ -243,19 +242,18 @@ export default function Home() {
           }}
           className="flex w-full max-w-2xl flex-col items-center text-center"
         >
-          {/* DECORATIVE LINE */}
           <motion.div
             initial={{ scaleX: 0 }}
             style={{ scaleX: messageOpacity }}
-            className="mb-10 h-px w-14 origin-center bg-gradient-to-r from-transparent via-[#D6BD91] to-transparent"
+            className="mb-7 h-px w-14 origin-center bg-gradient-to-r from-transparent via-[#D6BD91] to-transparent"
           />
 
-          <p className="mb-7 text-[9px] font-medium uppercase tracking-[0.42em] text-[#D6BD91]/80 sm:text-[10px]">
+          <p className="mb-5 text-[9px] font-medium uppercase tracking-[0.42em] text-[#D6BD91]/80 sm:text-[10px]">
             Para alguien especial
           </p>
 
-          {/* BIRTHDAY GREETING */}
-          <h2 className="mb-8 font-serif text-3xl font-light leading-relaxed tracking-wide text-[#F0E9DB] sm:text-4xl md:text-5xl">
+          {/* GREETING */}
+          <h2 className="mb-7 font-serif text-3xl font-light leading-relaxed tracking-wide text-[#F0E9DB] sm:text-4xl md:text-5xl">
             Feliz cumple,
             <br />
             <span className="italic text-[#D9C6A5]">
@@ -263,7 +261,7 @@ export default function Home() {
             </span>
           </h2>
 
-          <div className="max-w-xl space-y-6 text-sm font-light leading-[2.2] tracking-wide text-[#D4DCEB]/85 sm:text-base">
+          <div className="max-w-xl space-y-5 text-sm font-light leading-[2] tracking-wide text-[#D4DCEB]/90 sm:text-base">
             <p>
               Hoy, en el día en que florece un año más de tu vida,
               quiero regalarte algo más que flores y palabras bonitas.
@@ -277,24 +275,23 @@ export default function Home() {
             </p>
           </div>
 
-          {/* POEM INTRODUCTION */}
-          <div className="mb-10 mt-24 flex flex-col items-center">
-            <span className="mb-5 text-xs text-[#D6BD91]">✧</span>
+          {/* POEM TITLE */}
+          <div className="mb-8 mt-14 flex flex-col items-center">
+            <span className="mb-4 text-xs text-[#D6BD91]">✧</span>
 
             <p className="text-[9px] font-medium uppercase tracking-[0.4em] text-[#D6BD91]/75">
               Y para ti, un pequeño poema
             </p>
 
-            <h3 className="mt-7 font-serif text-2xl font-light italic tracking-wide text-[#F0E9DB] sm:text-3xl">
+            <h3 className="mt-5 font-serif text-2xl font-light italic tracking-wide text-[#F0E9DB] sm:text-3xl">
               Un girasol para tu vida
             </h3>
 
-            <div className="mt-6 h-px w-12 bg-gradient-to-r from-transparent via-[#D6BD91]/70 to-transparent" />
+            <div className="mt-5 h-px w-12 bg-gradient-to-r from-transparent via-[#D6BD91]/70 to-transparent" />
           </div>
 
           {/* POEM */}
-          <div className="max-w-xl space-y-9 text-sm font-light leading-[2.25] tracking-wide text-[#D4DCEB]/85 sm:text-base">
-
+          <div className="max-w-xl space-y-6 text-sm font-light leading-[2.05] tracking-wide text-[#D4DCEB]/90 sm:text-base sm:leading-[2.15]">
             <p>
               Si la vida fuera un jardín, desearía que el tuyo
               siempre estuviera lleno de flores, de mañanas tibias,
@@ -339,30 +336,30 @@ export default function Home() {
           </div>
 
           {/* FINAL DEDICATION */}
-          <div className="mt-24 flex flex-col items-center">
-            <span className="mb-8 text-xs text-[#D6BD91]">✧</span>
+          <div className="mt-16 flex flex-col items-center">
+            <span className="mb-6 text-xs text-[#D6BD91]">✧</span>
 
-            <h3 className="mb-8 font-serif text-2xl font-light italic text-[#F0E9DB] sm:text-3xl">
+            <h3 className="mb-6 font-serif text-2xl font-light italic text-[#F0E9DB] sm:text-3xl">
               Feliz cumpleaños, mi amor.
             </h3>
 
-            <p className="max-w-xl text-sm font-light leading-[2.25] tracking-wide text-[#D4DCEB]/85 sm:text-base">
+            <p className="max-w-xl text-sm font-light leading-[2.05] tracking-wide text-[#D4DCEB]/90 sm:text-base">
               Qué bonito es que el mundo tenga un día para celebrar
               tu nacimiento, pero qué afortunada me siento yo
               de tener tantos días para celebrar que existes.
             </p>
 
-            <div className="my-12 h-px w-16 bg-gradient-to-r from-transparent via-[#D6BD91]/70 to-transparent" />
+            <div className="my-9 h-px w-16 bg-gradient-to-r from-transparent via-[#D6BD91]/70 to-transparent" />
 
             <p className="font-serif text-xl italic leading-relaxed text-[#D9C6A5] sm:text-2xl">
               Que la vida siempre te encuentre floreciendo.
             </p>
 
-            <p className="mt-10 text-[9px] font-medium uppercase tracking-[0.38em] text-[#D6BD91]/65">
+            <p className="mt-8 text-[9px] font-medium uppercase tracking-[0.38em] text-[#D6BD91]/65">
               Para ti, con todo mi amor
             </p>
 
-            <span className="mt-8 text-lg text-[#D6BD91]">✧</span>
+            <span className="mt-6 text-lg text-[#D6BD91]">✧</span>
           </div>
         </motion.div>
       </section>

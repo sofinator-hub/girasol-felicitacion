@@ -24,10 +24,6 @@ type SunflowerData = ComponentProps<
   typeof SunflowerFlower
 >["data"];
 
-// ============================================================
-// CLICK TARGET
-// ============================================================
-
 interface ClickTargetProps {
   onClick: () => void;
 }
@@ -37,7 +33,6 @@ function ClickTarget({ onClick }: ClickTargetProps) {
     "mesh" as any,
     {
       position: [0, 0, -3],
-
       onClick: (event: {
         stopPropagation: () => void;
       }) => {
@@ -45,11 +40,9 @@ function ClickTarget({ onClick }: ClickTargetProps) {
         onClick();
       },
     },
-
     createElement("planeGeometry" as any, {
       args: [30, 30],
     }),
-
     createElement("meshBasicMaterial" as any, {
       transparent: true,
       opacity: 0,
@@ -60,22 +53,30 @@ function ClickTarget({ onClick }: ClickTargetProps) {
   );
 }
 
-// ============================================================
-// MAIN SCENE
-// ============================================================
-
 export default function SunflowerScene() {
   const [data, setData] = useState<SunflowerData | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [loading, setLoading] = useState(true);
 
-  // Cada cambio reinicia la animación completa.
   const [trigger, setTrigger] = useState(0);
+  const [isMobile, setIsMobile] = useState(false);
 
-  // ----------------------------------------------------------
-  // LOAD JSON
-  // ----------------------------------------------------------
+  // DETECT SCREEN SIZE
+  useEffect(() => {
+    const updateScreenSize = () => {
+      setIsMobile(window.innerWidth < 640);
+    };
 
+    updateScreenSize();
+
+    window.addEventListener("resize", updateScreenSize);
+
+    return () => {
+      window.removeEventListener("resize", updateScreenSize);
+    };
+  }, []);
+
+  // LOAD SUNFLOWER JSON
   useEffect(() => {
     const controller = new AbortController();
 
@@ -137,17 +138,10 @@ export default function SunflowerScene() {
     return () => controller.abort();
   }, []);
 
-  // ----------------------------------------------------------
   // RESTART ANIMATION
-  // ----------------------------------------------------------
-
   const handleClick = useCallback(() => {
     setTrigger((current) => current + 1);
   }, []);
-
-  // ----------------------------------------------------------
-  // LOADING
-  // ----------------------------------------------------------
 
   if (loading) {
     return createElement(
@@ -162,10 +156,6 @@ export default function SunflowerScene() {
       })
     );
   }
-
-  // ----------------------------------------------------------
-  // ERROR
-  // ----------------------------------------------------------
 
   if (!data || error) {
     return createElement(
@@ -184,10 +174,6 @@ export default function SunflowerScene() {
     );
   }
 
-  // ----------------------------------------------------------
-  // CANVAS
-  // ----------------------------------------------------------
-
   return createElement(
     "div",
     {
@@ -198,13 +184,13 @@ export default function SunflowerScene() {
       Canvas,
       {
         camera: {
-          position: [0, 0, 9],
-          fov: 42,
+          position: isMobile ? [0, 0, 12.5] : [0, 0, 9],
+          fov: isMobile ? 44 : 42,
           near: 0.1,
           far: 100,
         },
 
-        dpr: [1, 1.5],
+        dpr: isMobile ? [1, 1.25] : [1, 1.5],
 
         shadows: true,
 
@@ -219,16 +205,10 @@ export default function SunflowerScene() {
           gl.toneMappingExposure = 1.2;
           gl.outputColorSpace = THREE.SRGBColorSpace;
 
-          // El fondo se construye en CosmicParticles.
-          // Evitamos tapar su degradado con un color sólido.
           scene.background = null;
           scene.fog = null;
         },
       },
-
-      // --------------------------------------------------------
-      // MASTER TIMELINE
-      // --------------------------------------------------------
 
       createElement(
         AnimationTimelineProvider,
@@ -236,27 +216,15 @@ export default function SunflowerScene() {
           trigger,
         },
 
-        // ------------------------------------------------------
-        // BACKGROUND
-        // ------------------------------------------------------
-
         createElement(CosmicParticles, {
           starCount: 1200,
           goldenParticleCount: 18,
           radius: 13,
         }),
 
-        // ------------------------------------------------------
-        // LIGHTING
-        // ------------------------------------------------------
-
         createElement(SunflowerLighting, {
           intensity: 0.85,
         }),
-
-        // ------------------------------------------------------
-        // FLOWER
-        // ------------------------------------------------------
 
         createElement(
           "group" as any,
@@ -268,16 +236,11 @@ export default function SunflowerScene() {
               handleClick();
             },
           },
-
           createElement(SunflowerFlower, {
             data,
-            scale: 1,
+            scale: isMobile ? 0.82 : 1,
           })
         ),
-
-        // ------------------------------------------------------
-        // BACKGROUND CLICK
-        // ------------------------------------------------------
 
         createElement(ClickTarget, {
           onClick: handleClick,
